@@ -1,0 +1,36 @@
+def count_swaps(arr, target):
+    pos = {value: i for i, value in enumerate(arr)}
+    arr = arr[:]
+    swaps = 0
+
+    for i in range(len(arr)):
+        if arr[i] != target[i]:
+            swaps += 1
+
+            current = arr[i]
+            correct = target[i]
+
+            idx = pos[correct]
+
+            arr[i], arr[idx] = arr[idx], arr[i]
+
+            pos[current] = idx
+            pos[correct] = i
+
+    return swaps
+
+
+def lilysHomework(arr):
+    asc = sorted(arr)
+    desc = asc[::-1]
+
+    return min(
+        count_swaps(arr, asc),
+        count_swaps(arr, desc)
+    )
+
+
+n = int(input())
+arr = list(map(int, input().split()))
+
+print(lilysHomework(arr))
